@@ -1,0 +1,33 @@
+/* barefox — minimal, native-first zero-chrome layer for Firefox
+ *
+ * Does only two things, leaving all buttons, layout, and theming to Firefox:
+ * 1. Hides the tab strip when only 1 tab is open (shows native tabs for 2+).
+ * 2. Hides the nav bar until summoned with Super+L / Ctrl+L (or a menu/popup is open).
+ */
+
+/* Hide tab strip when only 1 tab is open */
+#TabsToolbar:not(:has(.tabbrowser-tab:nth-of-type(2))) {
+  visibility: collapse !important;
+}
+
+/* Hide nav bar out of flow at rest while keeping #urlbar focusable by Ctrl+L */
+#nav-bar:not(:focus-within):not(:has(#urlbar[focused], #urlbar[open])) {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Keep nav bar in normal native flow whenever focused, popup/menu is open, or customizing */
+:root[customizing] #nav-bar,
+:root:has(#mainPopupSet > :is([panelopen], [open]):not(#tab-preview-panel)) #nav-bar,
+#nav-bar:is(:focus-within, :has(#urlbar[focused], #urlbar[open])) {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
