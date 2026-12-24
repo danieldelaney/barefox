@@ -1,27 +1,40 @@
 # barefox
 
-A ~30-line native-first `userChrome.css` layer that turns stock Firefox into a calm, keyboard-first, zero-chrome browser—designed for tiling/minimal Linux desktops like Omarchy and GNOME.
+Chromeless Firefox for tiling window managers. Tab strip and address bar disappear at rest, and return when you press `Ctrl+L` or open a second tab.
 
-## What it does
+![Stock Firefox vs barefox](assets/hero.png)
 
-Only two things—leaving all buttons, toolbar customization, extensions, and themes completely up to Firefox:
+## Why
 
-1. **Pure canvas on a single tab:** Hides the tab strip when only one tab is open, and shows Firefox's native tab strip once you open a second tab (`Ctrl+T` / `Super+T`).
-2. **Chrome on demand:** Hides the navigation bar at rest (with no hover trigger to collide with website headers) and reveals Firefox's native nav bar when you press `Ctrl+L` / `Super+L`, open a menu/extension popup, or customize the toolbar.
+In Hyprland (and Omarchy), every other window on screen is just content. Your terminal has no titlebar. Your editor is edge-to-edge text. The window manager already handles splits, workspaces, and window switching.
 
-## Why ~30 lines instead of a fork or heavy CSS theme?
+Then you open Firefox, and ~85px of top chrome sits on every tile, even with a single tab open. Stack two browser windows on a laptop screen and ~170px goes to a tab bar holding one tab and an address bar you aren't using.
 
-- **Respects every theme** (GTK/GNOME, Omarchy themes via Omafox, standard Firefox themes) without overriding a single color.
-- **Zero discoverability loss:** Your real Back/Forward, Extensions, Settings, History, and Customize Toolbar stay right where you expect them when you summon the bar.
-- **Resilient across updates:** No 3D rotation hacks, no layout rewrites, and zero custom binaries to maintain.
+With barefox, every single-tab Firefox window tiles like a native web app or terminal, without per-site `--app` wrappers, while still being full Firefox whenever you need it.
 
-## Try it safely (isolated profile)
+![barefox tiled alongside a terminal in Hyprland](assets/hyprland-workspace.png)
+
+## How it behaves
+
+![barefox states: at rest, summoned bar, and multiple tabs](assets/on-demand.png)
+
+- **1 tab at rest:** No tab bar, no address bar. Just the page.
+- **`Ctrl+L` / `Super+L` (or any menu/extension popup):** Firefox's real navigation bar appears in place, then hides again once focus returns to the page. There is no mouse-hover trigger to fight site headers.
+- **2+ tabs (`Ctrl+T` / `Super+T`):** Firefox's native tab bar shows up automatically. Close back down to one tab and it disappears again.
+
+## Why it works well as a distro default
+
+- **Unmodified Firefox:** Extensions, DevTools, sync, and shortcuts stay untouched. There is no fork or custom binary to ship.
+- **Follows your theme:** It doesn't touch colors, so Omarchy themes and standard Firefox themes keep working as-is.
+- **Tiny surface area:** The whole thing is [~30 lines of CSS](chrome/userChrome.css) and two preferences in [user.js](user.js).
+
+## Try it
+
+Launches Firefox in a local throwaway profile without touching your existing setup:
 
 ```bash
-./run.sh example.com
+./run.sh https://omarchy.org
 ```
-
-Launches Firefox in a throwaway local `profile/` directory without touching your personal profile.
 
 ## Install
 
@@ -29,18 +42,10 @@ Launches Firefox in a throwaway local `profile/` directory without touching your
 ./install.sh
 ```
 
-Or target a specific profile explicitly:
-
-```bash
-./install.sh /path/to/your/firefox-profile
-```
-
-Existing `userChrome.css` files are backed up automatically, and `user.js` preferences are appended inside a marked block rather than overwriting existing prefs. Restart Firefox to apply.
+Restart Firefox to apply. You can also pass an explicit profile directory (`./install.sh /path/to/profile`).
 
 ## Uninstall
 
 ```bash
 ./uninstall.sh
 ```
-
-Removes the `barefox` rules and restores any backed-up `userChrome.css`.
