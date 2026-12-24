@@ -2,7 +2,7 @@
  *
  * Does only two things, leaving all buttons, layout, and theming to Firefox:
  * 1. Hides the tab strip when only 1 tab is open (shows native tabs for 2+).
- * 2. Hides the nav bar until summoned with Super+L / Ctrl+L (or a menu/popup is open).
+ * 2. Hides the nav bar until summoned with Ctrl+L (or a menu/popup is open).
  */
 
 /* Hide tab strip when only 1 tab is open */

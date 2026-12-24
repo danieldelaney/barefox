@@ -19,8 +19,8 @@ With barefox, every single-tab Firefox window tiles like a native web app or ter
 ![barefox states: at rest, summoned bar, and multiple tabs](assets/on-demand.png)
 
 - **1 tab at rest:** No tab bar, no address bar. Just the page.
-- **`Ctrl+L` / `Super+L` (or any menu/extension popup):** Firefox's real navigation bar appears in place, then hides again once focus returns to the page. There is no mouse-hover trigger to fight site headers.
-- **2+ tabs (`Ctrl+T` / `Super+T`):** Firefox's native tab bar shows up automatically. Close back down to one tab and it disappears again.
+- **`Ctrl+L` (or any menu/extension popup):** Firefox's real navigation bar appears in place, then hides again once focus returns to the page. There is no mouse-hover trigger to fight site headers.
+- **2+ tabs (`Ctrl+T`):** Firefox's native tab bar shows up automatically. Close back down to one tab and it disappears again.
 
 ## Why it works well as a distro default
 
