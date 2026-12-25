@@ -27,3 +27,12 @@ Revert anytime:
 ```bash
 ./uninstall.sh
 ```
+
+## On Omarchy
+
+Pair with [omarchy-firefox-userchrome](https://github.com/danieldelaney/omarchy-firefox-userchrome) (shown in the animation above) so the address bar, tabs, menus, and popups match your Omarchy colors, monospace font, borders, and corners too. Both install via `@import` in `userChrome.css`:
+
+```bash
+git clone https://github.com/danieldelaney/barefox && ./barefox/install.sh
+git clone https://github.com/danieldelaney/omarchy-firefox-userchrome && ./omarchy-firefox-userchrome/install.sh
+```
