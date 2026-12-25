@@ -39,32 +39,55 @@ if [[ -z "$PROFILE" || ! -d "$PROFILE" ]]; then
   exit 1
 fi
 
-CSS_DST="$PROFILE/chrome/userChrome.css"
-BACKUP="$CSS_DST.barefox.bak"
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CSS_SRC="$DIR/chrome/userChrome.css"
+CSS_MODULE="$PROFILE/chrome/barefox.css"
+CSS_MAIN="$PROFILE/chrome/userChrome.css"
+CSS_BACKUP="$CSS_MAIN.barefox.bak"
+CSS_BEGIN="/* BEGIN barefox */"
+CSS_END="/* END barefox */"
 
-if [[ -L "$CSS_DST" ]]; then
-  rm -f "$CSS_DST"
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+if [[ -L "$CSS_MODULE" ]]; then
+  rm -f "$CSS_MODULE"
 fi
-if [[ -e "$BACKUP" ]]; then
-  mv "$BACKUP" "$CSS_DST"
-  echo "Restored previous userChrome.css from backup."
+
+if [[ -L "$CSS_MAIN" ]] && [[ "$(readlink -f "$CSS_MAIN" 2>/dev/null || true)" == "$(readlink -f "$CSS_SRC")" ]]; then
+  rm -f "$CSS_MAIN"
+  if [[ -e "$CSS_BACKUP" ]]; then
+    mv "$CSS_BACKUP" "$CSS_MAIN"
+    echo "Restored previous userChrome.css from backup."
+  fi
+elif [[ -f "$CSS_MAIN" ]]; then
+  TMP_CSS="$TMP_DIR/userChrome.css"
+  awk -v b="$CSS_BEGIN" -v e="$CSS_END" '
+    $0 == b { skip=1; next }
+    $0 == e { skip=0; next }
+    !skip { print }
+  ' "$CSS_MAIN" > "$TMP_CSS"
+  if grep -q '[^[:space:]]' "$TMP_CSS"; then
+    mv "$TMP_CSS" "$CSS_MAIN"
+  else
+    rm -f "$CSS_MAIN"
+  fi
 fi
 
 USER_JS="$PROFILE/user.js"
 BEGIN_MARK="// BEGIN barefox"
 END_MARK="// END barefox"
 if [[ -f "$USER_JS" ]]; then
-  TMP_JS="$(mktemp)"
-  trap 'rm -f "$TMP_JS"' EXIT
+  TMP_JS="$TMP_DIR/user.js"
   awk -v b="$BEGIN_MARK" -v e="$END_MARK" '
     $0 == b { skip=1; next }
     $0 == e { skip=0; next }
     !skip { print }
   ' "$USER_JS" > "$TMP_JS"
-  if [[ -s "$TMP_JS" ]]; then
+  if grep -q '[^[:space:]]' "$TMP_JS"; then
     mv "$TMP_JS" "$USER_JS"
   else
-    rm -f "$USER_JS" "$TMP_JS"
+    rm -f "$USER_JS"
   fi
 fi
 
