@@ -11,7 +11,8 @@
 }
 
 /* Hide nav bar out of flow at rest while keeping #urlbar focusable by Ctrl+L */
-#nav-bar:not(:focus-within):not(:has(#urlbar[focused], #urlbar[open])) {
+:root:not([customizing]):not(:has(#mainPopupSet > :is([panelopen], [open]):not(#tab-preview-panel)))
+  #nav-bar:not(:focus-within):not(:has(#urlbar[focused], #urlbar[open], #searchbar-new[focused], #searchbar-new[open])) {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
@@ -20,14 +21,11 @@
   pointer-events: none !important;
 }
 
-/* Keep nav bar in normal native flow whenever focused, popup/menu is open, or customizing */
-:root[customizing] #nav-bar,
-:root:has(#mainPopupSet > :is([panelopen], [open]):not(#tab-preview-panel)) #nav-bar,
-#nav-bar:is(:focus-within, :has(#urlbar[focused], #urlbar[open])) {
-  position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
+/* Also hide top-layer popover children (e.g. #urlbar in newer Firefox),
+ * since top-layer elements ignore ancestor opacity. */
+:root:not([customizing]):not(:has(#mainPopupSet > :is([panelopen], [open]):not(#tab-preview-panel)))
+  #nav-bar:not(:focus-within):not(:has(#urlbar[focused], #urlbar[open], #searchbar-new[focused], #searchbar-new[open]))
+  :is(#urlbar, #searchbar-new, [popover]) {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
